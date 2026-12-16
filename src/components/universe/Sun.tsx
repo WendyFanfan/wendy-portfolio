@@ -71,12 +71,11 @@ interface Props {
   hovered: boolean
   focused: boolean
   interactive: boolean
-  hoverHint: string
   onHover: (hovering: boolean) => void
   onSelect: () => void
 }
 
-function SunImpl({ scale, animate, dimmed, showLabel, labelSize, segments, hovered, focused, interactive, hoverHint, onHover, onSelect }: Props) {
+function SunImpl({ scale, animate, dimmed, showLabel, labelSize, segments, hovered, focused, interactive, onHover, onSelect }: Props) {
   const material = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -148,9 +147,6 @@ function SunImpl({ scale, animate, dimmed, showLabel, labelSize, segments, hover
         <div aria-hidden className="sun-label-wrap" style={{ opacity: showLabel ? 1 : 0 }} data-hovered={hovered && interactive}>
           <div className="sun-label" style={{ fontSize: `${labelSize}px` }}>
             WENDY
-          </div>
-          <div className="sun-hint" style={{ fontSize: `${Math.max(10, labelSize * 0.42)}px` }}>
-            {hoverHint}
           </div>
         </div>
       </Html>

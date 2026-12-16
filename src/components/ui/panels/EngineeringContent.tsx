@@ -8,8 +8,6 @@ export function EngineeringContent() {
   const { t, l } = useI18n()
   return (
     <>
-      <p className="panel-lead">{t.leads.engineering}</p>
-
       <Section title={t.sections.experience} id="sec-experience">
         <ol className="space-y-5">
           {experience.map((job, i) => (
@@ -22,7 +20,6 @@ export function EngineeringContent() {
                 {l(job.company)}
                 {job.location && <> · {l(job.location)}</>}
               </p>
-              {job.context && <p className="card__context">{l(job.context)}</p>}
               {job.highlights.length > 0 && (
                 <ul className="card__list">
                   {job.highlights.map((h, j) => (
@@ -32,7 +29,6 @@ export function EngineeringContent() {
               )}
               {job.achievements && (
                 <div className="mb-4">
-                  <p className="mb-2 text-[0.65rem] uppercase tracking-[0.24em] text-cream/50">{t.sections.achievements}</p>
                   <ul className="metrics">
                     {job.achievements.map((a, j) => (
                       <li key={j} className="metric">
@@ -82,7 +78,6 @@ export function EngineeringContent() {
             )
           })}
         </ul>
-        <p className="mt-4 text-xs text-cream/45">{t.credit}</p>
       </Section>
 
       <Section title={t.sections.skills} id="sec-skills">

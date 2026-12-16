@@ -34,21 +34,15 @@
 }
 /* CJK has no true italic — avoid synthesized slanting, and loosen wide tracking. */
 :lang(zh) em,
-:lang(zh) .hero-statement,
-:lang(zh) .sun-card__tagline,
 :lang(zh) .italic,
 :lang(zh) .panel__subtitle,
 :lang(zh) .placeholder-inline {
   font-style: normal;
 }
-:lang(zh) .panel-lead,
 :lang(zh) .card__text {
   line-height: 1.85;
 }
-:lang(zh) .panel__eyebrow,
-:lang(zh) .panel-section__title,
-:lang(zh) .hint,
-:lang(zh) .planet-tooltip__cta {
+:lang(zh) .panel-section__title {
   letter-spacing: 0.12em;
 }
 :lang(zh) .panel__title {
@@ -121,13 +115,6 @@
 
 /* ---------- Identity hero ---------- */
 
-.hero-eyebrow {
-  font-size: 0.66rem;
-  letter-spacing: 0.36em;
-  text-transform: uppercase;
-  color: var(--peach);
-  opacity: 0.85;
-}
 .hero-brand {
   margin-top: 0.35rem;
   font-family: var(--font-display);
@@ -155,37 +142,7 @@
   font-family: var(--font-name-zh);
   letter-spacing: 0.12em;
 }
-.hero-role {
-  margin-top: 0.6rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: rgba(244, 234, 217, 0.55);
-}
-.hero-statement {
-  max-width: 34rem;
-  margin: 0.55rem auto 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(0.88rem, 1.4vw, 1.02rem);
-  line-height: 1.5;
-  color: rgba(244, 234, 217, 0.62);
-}
-@media (max-height: 760px) and (max-width: 767px) {
-  .hero-statement {
-    display: none;
-  }
-}
-@media (max-width: 420px) {
-  .hero-role {
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-  }
-}
 @media (max-height: 700px) and (max-width: 767px) {
-  .hero-eyebrow {
-    display: none;
-  }
   .hero-brand {
     font-size: 2.6rem;
   }
@@ -193,34 +150,14 @@
     margin-top: 0.3rem;
   }
 }
-:lang(zh) .hero-role,
-:lang(zh) .hero-eyebrow {
-  letter-spacing: 0.16em;
-}
 
-/* ---------- Sun label & hover hint ---------- */
+/* ---------- Sun label ---------- */
 
 .sun-label-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
   transition: opacity 0.8s ease;
-}
-.sun-hint {
-  margin-top: 0.5em;
-  font-family: var(--font-sans);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: #fff4e6;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-  text-shadow: 0 0 10px rgba(160, 70, 40, 0.7);
-}
-.sun-label-wrap[data-hovered='true'] .sun-hint {
-  opacity: 0.95;
-  transform: none;
 }
 .sun-label-wrap[data-hovered='true'] .sun-label {
   text-shadow: 0 0 26px rgba(255, 220, 180, 0.8), 0 0 2px rgba(120, 50, 30, 0.6);
@@ -326,13 +263,6 @@
   font-family: var(--font-name-zh);
   color: rgba(244, 234, 217, 0.65);
 }
-.sun-card__tagline {
-  margin-top: 0.9rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1.05rem;
-  color: var(--peach);
-}
 .sun-card__body {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
@@ -342,13 +272,6 @@
   font-size: 0.93rem;
   line-height: 1.7;
   color: rgba(244, 234, 217, 0.82);
-}
-.sun-card__role {
-  margin-top: 0.8rem;
-  font-size: 0.66rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: rgba(244, 234, 217, 0.5);
 }
 .sun-card__actions {
   display: flex;
@@ -389,9 +312,6 @@
   border-color: rgba(242, 166, 121, 0.5);
   background: rgba(244, 234, 217, 0.05);
 }
-:lang(zh) .sun-card__tagline {
-  font-style: normal;
-}
 
 /* ---------- Hover tooltip ---------- */
 
@@ -412,28 +332,11 @@
   transform: translateY(-50%);
   animation: tooltip-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.planet-tooltip__index {
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  color: var(--accent);
-}
 .planet-tooltip__name {
   font-family: var(--font-display);
   font-size: 1.25rem;
   color: var(--cream);
   line-height: 1.1;
-}
-.planet-tooltip__text {
-  font-size: 0.75rem;
-  line-height: 1.4;
-  color: rgba(244, 234, 217, 0.7);
-}
-.planet-tooltip__cta {
-  margin-top: 0.3rem;
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.24em;
-  color: var(--accent);
 }
 @keyframes tooltip-in {
   from {
@@ -583,22 +486,6 @@
 
 /* ---------- Planet dock ---------- */
 
-.hint-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--peach);
-  box-shadow: 0 0 0 0 rgba(242, 166, 121, 0.6);
-  animation: pulse 2.4s infinite;
-}
-@keyframes pulse {
-  70% {
-    box-shadow: 0 0 0 10px rgba(242, 166, 121, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(242, 166, 121, 0);
-  }
-}
 .dock-btn {
   display: inline-flex;
   align-items: center;
@@ -703,12 +590,6 @@
   border-color: color-mix(in srgb, var(--accent) 55%, transparent);
   background: rgba(244, 234, 217, 0.05);
 }
-.panel__eyebrow {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-  color: var(--accent);
-}
 .panel__title {
   margin-top: 0.35rem;
   font-family: var(--font-display);
@@ -740,12 +621,6 @@
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
-}
-.panel-lead {
-  margin-bottom: 2rem;
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: rgba(244, 234, 217, 0.82);
 }
 .panel-section + .panel-section {
   margin-top: 2.25rem;
@@ -797,16 +672,6 @@
   font-size: 0.85rem;
   line-height: 1.6;
   color: rgba(244, 234, 217, 0.75);
-}
-.card__context {
-  margin-top: 0.45rem;
-  font-size: 0.8rem;
-  font-style: italic;
-  line-height: 1.55;
-  color: rgba(244, 234, 217, 0.58);
-}
-:lang(zh) .card__context {
-  font-style: normal;
 }
 .card__list {
   margin: 0.6rem 0 0.85rem;
@@ -1364,15 +1229,8 @@ a.contact-link:hover {
     height: 22rem;
   }
 }
-.creativity-hero__eyebrow {
-  margin-top: 2rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: var(--dusty);
-}
 .creativity-hero__title {
-  margin-top: 0.8rem;
+  margin-top: 1.6rem;
   max-width: 14ch;
   font-family: var(--font-display);
   font-size: clamp(2.8rem, 8vw, 6.2rem);
@@ -1384,24 +1242,6 @@ a.contact-link:hover {
 :lang(zh) .creativity-hero__title {
   max-width: none;
   letter-spacing: 0.04em;
-}
-.creativity-hero__subtitle {
-  margin-top: 1.4rem;
-  max-width: 36rem;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: clamp(1.05rem, 2vw, 1.3rem);
-  color: rgba(244, 234, 217, 0.78);
-}
-.creativity-hero__intro {
-  margin-top: 0.8rem;
-  max-width: 34rem;
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: rgba(244, 234, 217, 0.6);
-}
-:lang(zh) .creativity-hero__subtitle {
-  font-style: normal;
 }
 
 /* ---------- Filters ---------- */
@@ -1453,15 +1293,6 @@ a.contact-link:hover {
 .filter-bar__count {
   font-size: 0.68rem;
   opacity: 0.7;
-}
-.placeholder-note {
-  max-width: 40rem;
-  margin: 1.5rem auto 0;
-  padding: 0 1.25rem;
-  text-align: center;
-  font-size: 0.78rem;
-  line-height: 1.6;
-  color: rgba(232, 194, 122, 0.85);
 }
 
 /* ---------- Photography (dark) ---------- */

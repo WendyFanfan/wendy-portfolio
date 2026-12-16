@@ -9,16 +9,11 @@ export function JourneyContent() {
   const { t, l } = useI18n()
   return (
     <>
-      <p className="panel-lead">{t.leads.journey}</p>
-
       <div className="card mb-8 flex items-center gap-3">
         <span className="icon-btn icon-btn--sm pointer-events-none" aria-hidden>
           <MapPin size={15} />
         </span>
-        <div>
-          <p className="text-xs uppercase tracking-[0.2em] text-cream/50">{t.currentlyBased}</p>
-          <p className="font-display text-lg text-cream">{l(site.location)}</p>
-        </div>
+        <p className="font-display text-lg text-cream">{l(site.location)}</p>
       </div>
 
       <Section title={t.sections.goodToKnow} id="sec-facts">

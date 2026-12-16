@@ -4,7 +4,6 @@ import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 import type { PlanetDef, PlanetId } from '../../data/planets'
 import { resolve, type Locale } from '../../i18n/locales'
-import { ui } from '../../i18n/ui'
 import { createPlanetTexture, createRingTexture } from './textures'
 import { useRuntime } from './runtime'
 
@@ -227,10 +226,7 @@ function PlanetImpl({
       {hovered && interactive && (
         <Html position={[0, radius * 1.9 + 0.25, 0]} center zIndexRange={[20, 10]} style={{ pointerEvents: 'none' }}>
           <div className="planet-tooltip" style={{ ['--accent' as string]: def.accent }}>
-            <span className="planet-tooltip__index">0{def.index}</span>
             <span className="planet-tooltip__name">{resolve(def.name, locale)}</span>
-            <span className="planet-tooltip__text">{resolve(def.teaser, locale)}</span>
-            <span className="planet-tooltip__cta">{ui[locale].clickToExplore}</span>
           </div>
         </Html>
       )}

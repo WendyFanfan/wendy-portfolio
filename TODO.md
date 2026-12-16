@@ -1,6 +1,6 @@
 # To-do — wendyfan.com
 
-Last updated: 2026-11-15
+Last updated: 2026-12-16
 
 Legend: 🔴 important · 🟡 recommended · 🟢 optional
 When an item is done, tick it and move it to **Done** at the bottom.
@@ -27,7 +27,7 @@ When an item is done, tick it and move it to **Done** at the bottom.
 - [ ] 🟢 Optional titles for the place-labelled photos; year for the Snapshots set (currently labelled by place).
 - [ ] 🟢 Painting medium (oil / acrylic / gouache …) and sizes, if you want them on the labels → `src/data/paintings.ts`.
 - [ ] 🟢 Re-photograph a few paintings straight-on in daylight (lavender field, blossom house, the two pencil sketches look slightly tilted or dim).
-- [ ] 🟡 **Decide the homepage role line**. The site says "Software Engineer · Creative Technologist"; the CV says "Software Engineer · Technical Support & Operations".
+- [ ] 🟡 **Decide the role line**. The homepage no longer shows one (removed 2026-12-16), but the page title / link preview still say "Software Engineer · Creative Technologist" (`meta.title` in `src/i18n/ui.ts`); the CV says "Software Engineer · Technical Support & Operations".
 - [ ] 🟡 **Decide whether to show work authorisation**. The CV now says "Residence permit with unrestricted work authorisation"; the site currently doesn't mention it.
 - [ ] 🟡 Have a native speaker read all German text (`src/i18n/ui.ts`, `src/data/*.ts`).
 - [ ] 🟢 Back up the original artwork files in `content/` somewhere else. They are not in git.
@@ -68,6 +68,9 @@ When an item is done, tick it and move it to **Done** at the bottom.
 ---
 
 ## Done
+
+
+- [x] 2026-12-16 — Simplified every page: removed the small descriptive text (eyebrows, taglines, subtitles, intro paragraphs, hover hints, field labels, tooltip teasers) and the unused strings/CSS.
 
 - [x] 2026-11-15 — Pushed & deployed: 32 paintings, 99 photos (Budapest, Moritzburg, Saxon Switzerland, Dresden Old Town, Chengdu, around Munich, Snapshots), place filter, new painting wall
 - [x] 2026-11-15 — 15 everyday snapshots (cats, swans, lake, sky, flowers) added under "Snapshots"

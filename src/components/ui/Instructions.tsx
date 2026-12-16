@@ -13,7 +13,7 @@ interface Props {
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-/** Identity hero (Wendy → Jiayi Fan · 范佳怡 → role → statement) and an accessible dock. */
+/** Identity hero (Wendy → Jiayi Fan · 范佳怡) and an accessible dock. */
 export function Instructions({ visible, hoveredId, onHover, onSelect }: Props) {
   const { t, l, locale } = useI18n()
   return (
@@ -27,7 +27,6 @@ export function Instructions({ visible, hoveredId, onHover, onSelect }: Props) {
             animate={{ opacity: 1, y: 0, transition: { duration: 1.2, delay: 0.5, ease } }}
             exit={{ opacity: 0, y: -12, transition: { duration: 0.5 } }}
           >
-            <p className="hero-eyebrow">{t.hero.siteName}</p>
             <h1 className="hero-brand">
               {identity.brand}
               <span className="sr-only"> — {fullNameLine}</span>
@@ -37,8 +36,6 @@ export function Instructions({ visible, hoveredId, onHover, onSelect }: Props) {
               <span className="hero-names__dot">·</span>
               <span lang="zh-CN">{identity.chinese}</span>
             </p>
-            <p className="hero-role">{t.hero.role}</p>
-            <p className="hero-statement">{t.hero.statement}</p>
           </motion.header>
 
           <motion.nav
@@ -49,9 +46,6 @@ export function Instructions({ visible, hoveredId, onHover, onSelect }: Props) {
             animate={{ opacity: 1, y: 0, transition: { duration: 1, delay: 1.1, ease } }}
             exit={{ opacity: 0, y: 16, transition: { duration: 0.4 } }}
           >
-            <p className="hint flex items-center gap-2 text-[0.7rem] uppercase tracking-[0.32em] text-cream/55">
-              <span className="hint-dot" aria-hidden /> {t.explore}
-            </p>
             <ul className="flex flex-wrap justify-center gap-2">
               <li>
                 <button

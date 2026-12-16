@@ -1,4 +1,3 @@
-import { identity } from '../../data/identity'
 import { planets, type FocusId } from '../../data/planets'
 import { useI18n } from '../../i18n/I18nProvider'
 
@@ -16,7 +15,7 @@ export function FallbackUniverse({ onSelect, dimmed }: Props) {
   return (
     <div className={`fallback ${dimmed ? 'fallback--dimmed' : ''}`}>
       <div className="fallback__system">
-        <button type="button" className="fallback__sun" onClick={() => onSelect('sun')} aria-label={`${identity.brand} — ${t.sun.tagline}`}>
+        <button type="button" className="fallback__sun" onClick={() => onSelect('sun')} aria-label={t.nav.about}>
           <span>WENDY</span>
         </button>
         {planets.map((p, i) => (
@@ -34,7 +33,7 @@ export function FallbackUniverse({ onSelect, dimmed }: Props) {
               className="fallback__planet"
               style={{ ['--planet' as string]: p.color, ['--accent' as string]: p.accent, ['--size' as string]: `${p.size * 3.4}rem` }}
               onClick={() => onSelect(p.id)}
-              aria-label={`${l(p.name)} — ${l(p.teaser)}`}
+              aria-label={l(p.name)}
             >
               <span className="fallback__label">{l(p.name)}</span>
             </button>

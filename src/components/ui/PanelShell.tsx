@@ -6,9 +6,8 @@ import { useI18n } from '../../i18n/I18nProvider'
 interface Props {
   side: 'right' | 'bottom'
   accent: string
-  eyebrow: string
   title: string
-  subtitle: string
+  subtitle?: string
   onClose: () => void
   footer?: ReactNode
   children: ReactNode
@@ -17,7 +16,7 @@ interface Props {
 
 const ease = [0.22, 1, 0.36, 1] as const
 
-export function PanelShell({ side, accent, eyebrow, title, subtitle, onClose, footer, children, reducedMotion }: Props) {
+export function PanelShell({ side, accent, title, subtitle, onClose, footer, children, reducedMotion }: Props) {
   const { t, locale } = useI18n()
   const closeRef = useRef<HTMLButtonElement>(null)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -51,11 +50,10 @@ export function PanelShell({ side, accent, eyebrow, title, subtitle, onClose, fo
         <button ref={closeRef} type="button" className="back-btn" onClick={onClose}>
           <ArrowLeft size={16} aria-hidden /> {t.back}
         </button>
-        <p className="panel__eyebrow">{eyebrow}</p>
         <h2 id="panel-title" className="panel__title">
           {title}
         </h2>
-        <p className="panel__subtitle">{subtitle}</p>
+        {subtitle && <p className="panel__subtitle">{subtitle}</p>}
       </div>
       {/* Re-keyed on language change for a soft cross-fade instead of a hard text swap. */}
       <motion.div

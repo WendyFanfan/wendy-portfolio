@@ -36,8 +36,6 @@ export function FutureContent() {
   const p = nextProject
   return (
     <>
-      <p className="panel-lead">{t.leads.future}</p>
-
       <Section title={t.sections.exploring} id="sec-exploring">
         <ul className="grid gap-3">
           {exploring.map((item, i) => (
@@ -60,8 +58,7 @@ export function FutureContent() {
           </div>
           <p className="card__text">{l(p.text)}</p>
 
-          <p className="mb-2 mt-4 text-[0.65rem] uppercase tracking-[0.24em] text-cream/50">{t.currentFocus}</p>
-          <ul className="focus-list">
+          <ul className="focus-list mt-4">
             {p.focus.map((f, i) => (
               <li key={i}>{l(f)}</li>
             ))}

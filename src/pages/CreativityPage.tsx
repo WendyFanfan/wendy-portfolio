@@ -79,7 +79,6 @@ export default function CreativityPage() {
   }
   const showPhotos = photosListed && filter !== 'painting'
   const showPaintings = paintingsListed && filter !== 'photography'
-  const hasPlaceholders = (showPhotos && !hasRealPhotos) || (showPaintings && !hasRealPaintings)
   const realCount = (list: { placeholder?: unknown }[]) => list.filter((x) => !x.placeholder).length
 
   const photoItems = useMemo<LightboxItem[]>(
@@ -183,18 +182,9 @@ export default function CreativityPage() {
             <motion.button type="button" className="back-btn" onClick={() => navigate('/')} {...reveal(0)}>
               <ArrowLeft size={16} aria-hidden /> {t.back}
             </motion.button>
-            <motion.p className="creativity-hero__eyebrow" {...reveal(1)}>
-              {c.eyebrow} · 02
-            </motion.p>
-            <motion.h1 className="creativity-hero__title" {...reveal(2)}>
+            <motion.h1 className="creativity-hero__title" {...reveal(1)}>
               {c.title}
             </motion.h1>
-            <motion.p className="creativity-hero__subtitle" {...reveal(3)}>
-              {c.subtitle}
-            </motion.p>
-            <motion.p className="creativity-hero__intro" {...reveal(4)}>
-              {c.intro}
-            </motion.p>
           </div>
         </header>
 
@@ -211,7 +201,6 @@ export default function CreativityPage() {
           </div>
         )}
 
-        {hasPlaceholders && <p className="placeholder-note">{c.placeholderNote}</p>}
 
         {showPhotos && (
           <section className="gallery-section" aria-labelledby="photo-heading">
@@ -259,7 +248,6 @@ export default function CreativityPage() {
 
       <footer className={`creativity-footer ${showPaintings ? 'creativity-footer--paper' : ''}`}>
         <p className="creativity-footer__social">
-          <span>{c.moreOn}</span>
           {socials
             .filter((s) => s.id === 'instagram' || s.id === 'xiaohongshu')
             .map((s) => (

@@ -3,7 +3,6 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
 import { planets, type FocusId } from '../../data/planets'
 import type { Locale } from '../../i18n/locales'
-import { ui } from '../../i18n/ui'
 import { CameraController } from './CameraController'
 import { Orbit } from './Orbit'
 import { Planet } from './Planet'
@@ -89,7 +88,6 @@ function Scene(props: SolarSystemProps) {
         hovered={hoveredId === 'sun'}
         focused={focusId === 'sun'}
         interactive={interactive}
-        hoverHint={ui[locale].sun.hoverHint}
         onHover={onSunHover}
         onSelect={onSunSelect}
       />

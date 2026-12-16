@@ -27,7 +27,7 @@ export function PlanetPanel({ id, side, onClose, onSelect, reducedMotion }: Prop
 }
 
 function PlanetPanelInner({ id, side, onClose, onSelect, reducedMotion }: Omit<Props, 'id'> & { id: Exclude<PlanetId, 'creative'> }) {
-  const { t, l } = useI18n()
+  const { l } = useI18n()
   const def = planetById[id]
   const Content = content[id]
   const next = planets[(def.index) % planets.length]
@@ -36,17 +36,12 @@ function PlanetPanelInner({ id, side, onClose, onSelect, reducedMotion }: Omit<P
     <PanelShell
       side={side}
       accent={def.accent}
-      eyebrow={`${t.planetLabel} 0${def.index} · ${l(def.name)}`}
       title={l(def.name)}
-      subtitle={l(def.subtitle)}
       onClose={onClose}
       reducedMotion={reducedMotion}
       footer={
         <button type="button" className="next-btn" onClick={() => onSelect(next.id)} style={{ ['--accent' as string]: next.accent }}>
-          <span>
-            <span className="block text-[0.65rem] uppercase tracking-[0.28em] text-cream/50">{t.nextWorld}</span>
-            <span className="font-display text-xl text-cream">{l(next.name)}</span>
-          </span>
+          <span className="font-display text-xl text-cream">{l(next.name)}</span>
           <ArrowRight size={18} aria-hidden />
         </button>
       }

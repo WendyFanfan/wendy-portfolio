@@ -50,9 +50,6 @@ export function SunCard({ side, reducedMotion, onClose, onJourney, onContact, on
           <ArrowLeft size={16} aria-hidden /> {t.back}
         </button>
 
-        <motion.p className="panel__eyebrow" {...line(0)}>
-          {t.sun.eyebrow}
-        </motion.p>
         <div className="sun-card__identity">
           <motion.div
             className="sun-card__portrait"
@@ -74,13 +71,9 @@ export function SunCard({ side, reducedMotion, onClose, onJourney, onContact, on
             </motion.p>
           </div>
         </div>
-        <motion.p className="sun-card__tagline" {...line(3)}>
-          {t.sun.tagline}
-        </motion.p>
 
         <motion.div key={locale} className="sun-card__body" {...line(4)}>
           <p className="sun-card__about">{t.sun.about}</p>
-          <p className="sun-card__role">{t.hero.role}</p>
           <ul className="sun-card__facts">
             <li>{l(site.location)}</li>
             <li>{l(facts.experience)}</li>
