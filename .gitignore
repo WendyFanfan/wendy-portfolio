@@ -7,5 +7,6 @@ dist
 # Original artwork (optimized copies live in public/images)
 content/photography/*
 content/paintings/*
+content/projects/*
 !content/**/.gitkeep
 *.tsbuildinfo

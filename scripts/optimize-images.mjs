@@ -3,6 +3,7 @@
  *
  *   content/photography/*.jpg  →  public/images/photography/<key>-<width>.webp
  *   content/paintings/*.jpg    →  public/images/paintings/<key>-<width>.webp
+ *   content/projects/*.jpg     →  public/images/projects/<key>-<width>.webp
  *
  * and writes src/data/image-manifest.json (dimensions + dominant colour per image),
  * which the gallery uses for responsive srcsets and layout without shift.
@@ -25,6 +26,7 @@ const collections = {
   // Grid thumbnails use the small sizes; the lightbox picks the largest.
   photography: { widths: [480, 960, 1600, 2400], quality: 80 },
   paintings: { widths: [480, 960, 1600, 2400], quality: 82 },
+  projects: { widths: [480, 960, 1600], quality: 80 },
 }
 
 /** "Dresden Altstadt 01.JPG" → "dresden-altstadt-01" */

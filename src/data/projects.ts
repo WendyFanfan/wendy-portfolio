@@ -14,6 +14,8 @@ export interface Project {
   stack: string[]
   href?: string
   repo?: string
+  /** Photos from the `projects` image collection (`npm run images`). */
+  images?: { key: string; alt: Text }[]
 }
 
 /** Order and wording follow the CV. */
@@ -59,6 +61,42 @@ export const projects: Project[] = [
     ],
     stack: ['React', 'TypeScript', 'Cloudflare Workers', 'Hono', 'SQLite (D1)', 'Cloudflare Pages'],
     href: 'https://rerisnap.com/',
+  },
+  {
+    title: {
+      en: 'MicroDuck — Bipedal Robot, Built Myself',
+      de: 'MicroDuck — zweibeiniger Laufroboter, selbst nachgebaut',
+      zh: 'MicroDuck — 亲手复刻的双足机器人',
+    },
+    role: {
+      en: 'Open-source design by Pollen Robotics · built and programmed myself',
+      de: 'Open-Source-Design von Pollen Robotics · selbst gebaut und programmiert',
+      zh: 'Pollen Robotics 开源设计 · 独立组装与编程',
+    },
+    highlights: [
+      {
+        en: 'Built the 25 cm two-legged robot: 3D-printed the parts (Bambu Lab) and solved print problems such as warping, assembled 15 servos and the electronics, flashed the software and calibrated servos and IMU. It stands, walks, sits down and gets back up.',
+        de: 'Den 25 cm großen Laufroboter selbst gebaut: Teile im 3D-Druck gefertigt (Bambu Lab) und Druckprobleme wie Verzug gelöst, 15 Servos und Elektronik montiert, Software aufgespielt, Servos und IMU kalibriert. Er steht, läuft, setzt sich und steht wieder auf.',
+        zh: '亲手搭建这台 25 厘米高的双足机器人：用拓竹 3D 打印全部结构件并解决翘边等打印问题，装配 15 颗舵机和电子部件，刷写系统，完成舵机与 IMU 标定。现在它能站立、行走、坐下并重新站起来。',
+      },
+      {
+        en: 'Debugged on real hardware: limited the neck joint so it no longer tips backwards when sitting, added silicone soles so it can stand back up, and traced a freezing camera to signal errors on the MIPI ribbon cable using kernel logs.',
+        de: 'Fehlersuche an der echten Hardware: Halsgelenk begrenzt, damit er beim Hinsetzen nicht nach hinten kippt; Silikonsohlen ergänzt, damit er wieder aufstehen kann; ein einfrierendes Kamerabild per Kernel-Log auf Signalfehler im MIPI-Flachbandkabel zurückgeführt.',
+        zh: '在真机上排查问题：限制脖子关节角度，坐下时不再向后倒；脚底加防滑硅胶，让它能重新站起来；通过内核日志把摄像头画面卡死定位到 MIPI 排线的信号错误。',
+      },
+      {
+        en: 'Wrote a voice and text control program in Python: an LLM with tool calling turns free speech such as “walk forward, then nod” into a sequence of robot actions, guarded by the robot’s own safety checks. An offline wake word and command matcher (Vosk) cut the response time for common commands from 6–13 s to about 1–1.5 s.',
+        de: 'Ein Sprach- und Textsteuerungsprogramm in Python geschrieben: Ein LLM mit Tool Calling übersetzt freie Sprache wie „geh nach vorn und nick dann“ in eine Folge von Roboteraktionen, abgesichert durch die Sicherheitsprüfungen des Roboters. Ein Offline-Weckwort mit lokaler Befehlserkennung (Vosk) senkt die Reaktionszeit bei häufigen Befehlen von 6–13 s auf etwa 1–1,5 s.',
+        zh: '用 Python 编写语音与文字控制程序：大模型通过工具调用，把“往前走，然后点头”这类自由说法拆成一串机器人动作，并复用机器人自带的安全检查；离线唤醒词和本地指令识别（Vosk）让常用指令的响应时间从 6–13 秒缩短到约 1–1.5 秒。',
+      },
+    ],
+    stack: ['Python', 'LLM tool calling', 'Vosk', 'Linux', 'Radxa ZERO 3W', 'Feetech servos', 'IMU', '3D printing'],
+    images: [
+      { key: 'microduck-01', alt: { en: 'Jiayi with the finished MicroDuck', de: 'Jiayi mit dem fertigen MicroDuck', zh: '我和组装好的 MicroDuck' } },
+      { key: 'microduck-02', alt: { en: 'MicroDuck standing on its own', de: 'MicroDuck steht selbstständig', zh: 'MicroDuck 自己站立' } },
+      { key: 'microduck-03', alt: { en: 'Assembly and calibration at the desk', de: 'Montage und Kalibrierung am Schreibtisch', zh: '在桌前组装与标定' } },
+      { key: 'microduck-04', alt: { en: 'First tests with MicroDuck', de: 'Erste Tests mit MicroDuck', zh: 'MicroDuck 的首次测试' } },
+    ],
   },
 ]
 
@@ -130,26 +168,26 @@ export interface PlannedProject extends FutureItem {
 
 export const nextProject: PlannedProject = {
   title: {
-    en: 'MicroDuck — An Open-Source Physical AI Experiment',
-    de: 'MicroDuck — ein Open-Source-Experiment zu Physical AI',
-    zh: 'MicroDuck — 一个开源的物理 AI 实验',
+    en: 'MicroDuck — Giving the Robot Senses',
+    de: 'MicroDuck — dem Roboter Sinne geben',
+    zh: 'MicroDuck — 让机器人拥有感官',
   },
   text: {
-    en: 'A personal exploration of Physical AI through the MicroDuck project. The goal is to understand how software, AI models, and hardware can work together to create an interactive intelligent companion.',
-    de: 'Eine persönliche Erkundung von Physical AI mit dem Projekt MicroDuck. Ziel ist es zu verstehen, wie Software, KI-Modelle und Hardware zusammenwirken können, um einen interaktiven, intelligenten Begleiter zu schaffen.',
-    zh: '通过 MicroDuck 项目对物理 AI 的一次个人探索。目标是理解软件、AI 模型与硬件如何协同工作，打造一个可交互的智能伙伴。',
+    en: 'MicroDuck already walks and follows voice commands. Next it should see, sense distance and talk back, so it can answer a question like “what’s in front of you?”',
+    de: 'MicroDuck läuft bereits und folgt Sprachbefehlen. Als Nächstes soll er sehen, Abstände messen und antworten können – etwa auf die Frage „Was ist vor dir?“',
+    zh: 'MicroDuck 已经能走路，也能听懂语音指令。下一步是让它看得见、能测距、会说话，能回答“你前面有什么？”这样的问题。',
   },
   status: 'planned',
   focus: [
-    { en: 'Software foundation', de: 'Software-Grundlage', zh: '软件基础' },
-    { en: 'Local AI inference', de: 'Lokale KI-Inferenz', zh: '本地 AI 推理' },
-    { en: 'Hardware integration', de: 'Hardware-Integration', zh: '硬件集成' },
-    { en: 'Intelligent interactions', de: 'Intelligente Interaktionen', zh: '智能交互' },
+    { en: 'Camera vision', de: 'Kamerabild und Bilderkennung', zh: '摄像头视觉' },
+    { en: 'Distance sensing (ToF)', de: 'Abstandsmessung (ToF)', zh: 'ToF 测距' },
+    { en: 'Spoken replies through a speaker', de: 'Gesprochene Antworten über Lautsprecher', zh: '通过喇叭语音回答' },
+    { en: 'Faster speech recognition', de: 'Schnellere Spracherkennung', zh: '更快的语音识别' },
   ],
-  stage: { en: 'In exploration', de: 'In Erkundung', zh: '探索中' },
+  stage: { en: 'Robot built · senses next', de: 'Roboter gebaut · Sinne als Nächstes', zh: '机器人已完成 · 下一步是感官' },
   note: {
-    en: 'A planned personal experiment, not a finished product. The focus areas above are goals, not shipped features.',
-    de: 'Ein geplantes persönliches Experiment, kein fertiges Produkt. Die Schwerpunkte oben sind Ziele, keine fertigen Features.',
-    zh: '这是一个计划中的个人实验，并非成品。以上重点是目标，而非已实现的功能。',
+    en: 'The robot itself is built and working. The points above are next goals, not finished features.',
+    de: 'Der Roboter selbst ist gebaut und funktioniert. Die Punkte oben sind die nächsten Ziele, keine fertigen Funktionen.',
+    zh: '机器人本身已经组装完成并能正常工作；以上几点是下一步目标，还不是已完成的功能。',
   },
 }

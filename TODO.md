@@ -30,7 +30,9 @@ When an item is done, tick it and move it to **Done** at the bottom.
 - [ ] 🟡 **Decide the role line**. The homepage no longer shows one (removed 2026-12-16), but the page title / link preview still say "Software Engineer · Creative Technologist" (`meta.title` in `src/i18n/ui.ts`); the CV says "Software Engineer · Technical Support & Operations".
 - [ ] 🟡 **Decide whether to show work authorisation**. The CV now says "Residence permit with unrestricted work authorisation"; the site currently doesn't mention it.
 - [ ] 🟡 Have a native speaker read all German text (`src/i18n/ui.ts`, `src/data/*.ts`).
-- [ ] 🟢 Back up the original artwork files in `content/` somewhere else. They are not in git.
+- [ ] 🟢 Back up the original artwork files in `content/` (photography, paintings, projects) somewhere else. They are not in git.
+- [ ] 🟢 MicroDuck: add a short walking / voice-command video clip to the project card, and update the Future card as camera, ToF or speaker start working (`src/data/projects.ts`).
+- [ ] 🟡 MicroDuck is not yet in the downloadable CV PDFs in `public/cv/` — add it there too, so the site and the CV match.
 
 ## 4. Account & repository security
 
@@ -69,6 +71,7 @@ When an item is done, tick it and move it to **Done** at the bottom.
 
 ## Done
 
+- [x] 2026-12-16 — MicroDuck added to Engineering → Selected projects (4 photos with lightbox, build, hardware debugging, voice-control program); Future card rewritten as the next steps (camera, ToF, speaker). Photos: `content/projects/` → `npm run images`.
 
 - [x] 2026-12-16 — Simplified every page: removed the small descriptive text (eyebrows, taglines, subtitles, intro paragraphs, hover hints, field labels, tooltip teasers) and the unused strings/CSS.
 

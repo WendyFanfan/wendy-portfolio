@@ -1,8 +1,61 @@
+import { useMemo, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Github } from 'lucide-react'
 import { experience, skills } from '../../../data/experience'
-import { projects } from '../../../data/projects'
+import { projects, type Project } from '../../../data/projects'
 import { useI18n } from '../../../i18n/I18nProvider'
+import { getImage } from '../../../lib/images'
+import { useMediaQuery } from '../../../lib/useMediaQuery'
+import { ArtImage } from '../../creativity/ArtImage'
+import { Lightbox, type LightboxItem } from '../../creativity/Lightbox'
 import { Section, Tags } from './parts'
+
+/** Photo strip on a project card; a click opens the shared lightbox (portalled out of the transformed panel). */
+function ProjectPhotos({ images }: { images: NonNullable<Project['images']> }) {
+  const { l } = useI18n()
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const [open, setOpen] = useState<number | null>(null)
+  const items = useMemo<LightboxItem[]>(
+    () =>
+      images.map((img) => ({
+        key: img.key,
+        asset: getImage('projects', img.key),
+        alt: l(img.alt),
+        placeholderLabel: l(img.alt),
+        content: l(img.alt),
+      })),
+    [images, l],
+  )
+  return (
+    <>
+      <ul className="project-photos">
+        {items.map((item, i) => (
+          <li key={item.key}>
+            <button type="button" className="project-photos__btn" onClick={() => setOpen(i)} aria-label={item.alt}>
+              <ArtImage asset={item.asset} alt="" variant="thumb" sizes="(min-width: 768px) 120px, 25vw" placeholderLabel={item.placeholderLabel} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {createPortal(
+        <AnimatePresence>
+          {open !== null && (
+            <Lightbox
+              variant="photo"
+              items={items}
+              index={open}
+              onIndex={setOpen}
+              onClose={() => setOpen(null)}
+              reducedMotion={reducedMotion}
+            />
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
+    </>
+  )
+}
 
 export function EngineeringContent() {
   const { t, l } = useI18n()
@@ -60,6 +113,7 @@ export function EngineeringContent() {
                   )}
                 </div>
                 <p className="card__sub">{l(p.role)}</p>
+                {p.images && <ProjectPhotos images={p.images} />}
                 {p.description && <p className="card__text">{l(p.description)}</p>}
                 {p.highlights && (
                   <ul className="card__list">

@@ -1371,5 +1371,45 @@
       960,
       1080
     ]
+  },
+  "projects/microduck-01": {
+    "width": 4032,
+    "height": 3024,
+    "color": "#d8d8d8",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "projects/microduck-02": {
+    "width": 4284,
+    "height": 5712,
+    "color": "#987848",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "projects/microduck-03": {
+    "width": 3024,
+    "height": 4032,
+    "color": "#080808",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "projects/microduck-04": {
+    "width": 4032,
+    "height": 3024,
+    "color": "#080808",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
   }
 }

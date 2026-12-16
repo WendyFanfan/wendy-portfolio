@@ -18,7 +18,7 @@ export interface ImageAsset {
 type Entry = { width: number; height: number; color: string; widths: number[] }
 const entries = manifest as Record<string, Entry>
 
-export type Collection = 'photography' | 'paintings'
+export type Collection = 'photography' | 'paintings' | 'projects'
 
 export function getImage(collection: Collection, key?: string): ImageAsset | null {
   if (!key) return null
